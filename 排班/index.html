@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主播排班系统</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🎵</div>
+        <div class="title">主播排班系统</div>
+      </div>
+
+      <section class="panel">
+        <header class="panel__header">
+          <h3>主播管理</h3>
+        </header>
+        <div id="hostList" class="host-list"></div>
+        <div class="host-add">
+          <input id="hostNameInput" type="text" placeholder="输入主播姓名" />
+          <input id="hostColorInput" type="color" value="#4e7cff" title="标识颜色"/>
+          <button id="addHostBtn" class="btn primary">添加</button>
+          <button id="addPartTimerBtn" class="btn ghost" title="添加兼职替补">添加兼职</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel__header">
+          <h3>排班设置</h3>
+        </header>
+        <div class="form">
+          <label class="form__row">
+            <span>每日直播开始时间</span>
+            <input id="startTime" type="time" value="07:00" />
+          </label>
+          <label class="form__row">
+            <span>每日直播结束时间</span>
+            <input id="endTime" type="time" value="23:00" />
+          </label>
+          <label class="form__row">
+            <span>单班直播时长(小时)</span>
+            <input id="shiftHours" type="number" min="1" max="12" step="1" value="2" />
+          </label>
+          <label class="form__row">
+            <span>每月休息天数</span>
+            <input id="monthlyOffDays" type="number" min="0" max="31" step="1" value="4" />
+          </label>
+          <label class="form__row">
+            <span>主播每天最多班次数</span>
+            <input id="maxShiftsPerDay" type="number" min="1" max="12" step="1" value="2" />
+          </label>
+          <label class="form__row">
+            <span>起始日期</span>
+            <input id="monthStart" type="date" />
+          </label>
+          <div class="actions">
+            <button id="generateBtn" class="btn primary">生成排班表</button>
+            <button id="clearBtn" class="btn danger ghost">清空排班</button>
+          </div>
+        </div>
+      </section>
+      <div class="sidebar__footer">
+        <button id="exportExcelBtn" class="btn ghost">导出Excel</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="month-nav">
+          <button id="prevMonthBtn" class="icon-btn">◀</button>
+          <h2 id="monthTitle"></h2>
+          <button id="nextMonthBtn" class="icon-btn">▶</button>
+        </div>
+        <div class="toolbar__right">
+          <div class="legend">
+            <span class="legend__item"><i class="dot dot--free"></i>未安排</span>
+            <span class="legend__item"><i class="dot dot--shift"></i>排班</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendar" id="calendar"></div>
+    </main>
+
+    <aside class="stats">
+      <header class="panel__header">
+        <h3>排班统计</h3>
+      </header>
+      <div id="statsList" class="stats__list"></div>
+    </aside>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    // 初始化默认起始日期为下一个月的1号
+    (function initDefaultDate(){
+      const input = document.getElementById('monthStart');
+      const today = new Date();
+      const d = new Date(today.getFullYear(), today.getMonth(), 1);
+      input.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(1).padStart(2,'0')}`;
+    })();
+  </script>
+</body>
+<noscript>需要启用 JavaScript 才能使用本系统。</noscript>
+</html>
+
+
